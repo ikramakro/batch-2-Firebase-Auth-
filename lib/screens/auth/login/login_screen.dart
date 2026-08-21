@@ -1,6 +1,9 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:to_do_app_fire_base/screens/auth/register/register_screen.dart';
+import 'package:to_do_app_fire_base/screens/home/home_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -43,7 +46,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     SizedBox(height: 40),
 
                     TextFormField(
-                      // controller: emailController,
+                      controller: emailController,
                       decoration: InputDecoration(
                         hintText: 'Email Address',
                         enabledBorder: OutlineInputBorder(
@@ -59,7 +62,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     TextFormField(
                       obscureText: !isPasswordVisible,
 
-                      // controller: passwordController,
+                      controller: passwordController,
                       decoration: InputDecoration(
                         hintText: 'Password',
                         enabledBorder: OutlineInputBorder(
@@ -81,33 +84,34 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
                     ),
-                    SizedBox(height: 20),
-                    TextFormField(
-                      obscureText: !isPasswordVisible,
 
-                      // controller: passwordController,
-                      decoration: InputDecoration(
-                        hintText: 'Confirm Password',
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(8),
-                          borderSide: BorderSide(color: Colors.grey),
-                        ),
-                        focusedBorder: OutlineInputBorder(),
-                        suffixIcon: IconButton(
-                          onPressed: () {
-                            setState(() {
-                              isConfirmPasswordVisible = !isPasswordVisible;
-                            });
-                          },
-                          icon: Icon(
-                            isConfirmPasswordVisible
-                                ? Icons.visibility
-                                : Icons.visibility_off,
+                    SizedBox(height: 30),
+                    RichText(
+                      text: TextSpan(
+                        children: [
+                          TextSpan(
+                            text: 'Don\'t have an account? ',
+                            style: TextStyle(color: Colors.black, fontSize: 16),
                           ),
-                        ),
+                          TextSpan(
+                            text: 'Sign Up',
+                            style: TextStyle(
+                              color: Color(0xff46A56C),
+                              fontSize: 16,
+                            ),
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => RegisterScreen(),
+                                  ),
+                                );
+                              },
+                          ),
+                        ],
                       ),
                     ),
-
                     SizedBox(height: 30),
                     SizedBox(
                       height: 55,
@@ -122,12 +126,18 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                         onPressed: () async {
                           await auth
-                              .createUserWithEmailAndPassword(
+                              .signInWithEmailAndPassword(
                                 email: emailController.text,
                                 password: passwordController.text,
                               )
                               .then((val) {
-                                showtoast('success', Colors.green);
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) =>
+                                        HomeScreen(userId: val.user!.uid),
+                                  ),
+                                );
                               });
                         },
                         child: Text('Log In', style: TextStyle(fontSize: 20)),

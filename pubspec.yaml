@@ -38,6 +38,8 @@ dependencies:
   firebase_auth: 
   fluttertoast: 
   cloud_firestore: ^6.8.0
+  provider: ^6.1.5+1
+  loading_animation_widget: ^1.3.0
 
 dev_dependencies:
   flutter_test:

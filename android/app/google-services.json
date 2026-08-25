@@ -7,9 +7,47 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:145966224552:android:451a1909ac7b7bc9e45e9d",
+        "android_client_info": {
+          "package_name": "com.example.flutter_app_mvvm"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAosj4lUKir4PLYbAuEMopOTY32TdsXooM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:145966224552:android:e4b5a58ff0338169e45e9d",
         "android_client_info": {
           "package_name": "com.example.to_do_app_fire_base"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAosj4lUKir4PLYbAuEMopOTY32TdsXooM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:145966224552:android:eaa415533547493ee45e9d",
+        "android_client_info": {
+          "package_name": "com.example.to_do_app_fire_base1"
         }
       },
       "oauth_client": [],
